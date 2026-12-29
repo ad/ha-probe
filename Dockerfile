@@ -1,4 +1,4 @@
-FROM ghcr.io/ipmn/probe@sha256:6d3a4fbc05e0c0894f4667875643162fb3a63895db464ec47a0c22fcc57beecc
+FROM ghcr.io/ipmn/probe@sha256:76247d177de8b18392bb5dc12798a4c3e7eb4d7e272f19e1b77d311ffb6730d1
 
 ARG BUILD_ARCH
 ARG BUILD_DATE

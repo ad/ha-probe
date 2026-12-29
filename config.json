@@ -12,6 +12,7 @@
   "boot": "auto",
   "options": {
     "SERVER_ADDR": "81.163.31.129:50005",
+    "TLS": true,
     "UUID": "",
     "SECRET": "",
     "MAX_WORKERS": 10,
@@ -22,6 +23,7 @@
   },
   "schema": {
     "SERVER_ADDR": "str",
+    "TLS": "bool?",
     "UUID": "str",
     "SECRET": "password",
     "MAX_WORKERS": "int(1,10)",

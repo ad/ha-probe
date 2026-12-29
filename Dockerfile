@@ -1,15 +1,13 @@
 FROM alpine:3.22 AS tools
-RUN apk add --no-cache su-exec
 
 FROM ghcr.io/ipmn/probe@sha256:76247d177de8b18392bb5dc12798a4c3e7eb4d7e272f19e1b77d311ffb6730d1
 
 COPY --from=tools /bin/busybox /bin/busybox
 COPY --from=tools /lib/ld-musl-*.so.1 /lib/
-COPY --from=tools /sbin/su-exec /sbin/su-exec
 
 # Supervisor recreates options.json as root:root 0600. Drop privileges before starting Probe.
 USER root
-ENTRYPOINT ["/bin/busybox", "sh", "-ec", "/bin/busybox chown -h 10001:10001 /data/options.json && exec /sbin/su-exec 10001:10001 /go/bin/probe"]
+ENTRYPOINT ["/bin/busybox", "sh", "-ec", "/bin/busybox chown -h 10001:10001 /data/options.json && exec /bin/busybox su -s /go/bin/probe appuser"]
 
 ARG BUILD_ARCH
 ARG BUILD_DATE

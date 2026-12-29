@@ -40,6 +40,7 @@ jobs:
           esac
 
           sed -i -E "s#ghcr\.io/ipmn/probe(:[^ ]+|@sha256:[a-f0-9]+)#ghcr.io/ipmn/probe@${DIGEST}#" Dockerfile
+          git diff --quiet -- Dockerfile && exit 0
           jq --arg v "${DIGEST#sha256:}" '.version = $v[0:8]' config.json > config.json.tmp
           mv config.json.tmp config.json
 
